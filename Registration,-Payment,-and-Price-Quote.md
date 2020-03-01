@@ -1,6 +1,9 @@
 ## Registration Description
 A registration is an enrollment and the number of sessions a student intends to take. It also provides information to calculate other payment related fields such as the number of sessions left for an enrollment as well as the last paid sessions date. 
 
+NOTE: registrations are created through the payment endpoint. You cannot directly create a registration without a payment.
+
+Example Request Body
 ```
 {
   "id": 0,
@@ -30,6 +33,7 @@ This is the amount paid towards this registration.
 ## Payment Description
 A payment is the total amount required to be paid by a parent given a registration cart. This is done by calculating the total tuition based on the selected courses, number of sessions to register for each course, and any discounts/price adjustments. 
 
+Example Request Body
 ```
 [
   {
@@ -59,3 +63,33 @@ A payment is the total amount required to be paid by a parent given a registrati
   }
 ]
 ```
+## Price Quote Description
+This is a helper endpoint for the frontend to quickly get calculated total of course tuitions with discounts and price adjustments. 
+
+NOTE: this is a POST request since the request body is complex. The response contains what needs to be displayed for a price quote.
+
+### Example Request Body
+```
+{
+	"payment_method": "cash",
+	"classes": [
+		{"course_id": "10", "sessions": 3, "student_id": "3", "enrollment": 6},
+		{"course_id": "11", "sessions": 4, "student_id": "3" }
+	],
+	"tutoring": [],
+	"disabled_discounts": [],
+	"price_adjustment": 0,
+	"parent_id": 2,
+}
+```
+### payment_method
+This can take 4 possible values: 
+1. cash
+2. credit_card
+3. chourse_credit
+4. check
+5. intl_credit_card
+
+This MUST BE applied to receive a price quote. This is because there may be associated discounts with the selected payment_method. 
+### classes
+This field takes an array of simplified course registration objects (i.e. includes number of sessions, course_id, and student_id). If the enrollment exists (i.e. the student's already enrolled in the course), then the payment will be added to the enrollment balance; this can be done by specifying the enrollment_id in the enrollment object. 
