@@ -34,41 +34,36 @@ This is the amount paid towards this registration.
 A payment is the total amount required to be paid by a parent given a registration cart. This is done by calculating the total tuition based on the selected courses, number of sessions to register for each course, and any discounts/price adjustments. 
 
 Example Request Body
+NOTE: the request bodies for /payment/payment is identical to /pricing/price-quote. Do NOT use what Swagger says for payment
 ```
-[
-  {
-    "id": 0,
-    "parent": "string",
-    "base_amount": "string",
-    "price_adjustment": "string",
-    "total_amount": "string",
+{
     "method": "cash",
-    "registrations": [
+    "classes": [
+       {"course_id": "10", "sessions": 3, "student_id": "3", "enrollment": 6},
+       {"course_id": "11", "sessions": 4, "student_id": "3" }
+    ], 
+    "tutoring": [
       {
-        "id": 0,
-        "attendance_start_date": "2020-02-29T19:10:24.140Z",
-        "payment": 0,
-        "enrollment": 0,
-        "num_sessions": 0,
-        "enrollment_details": {
-          "student": "string",
-          "course": 0
-        },
-        "updated_at": "2020-02-29T19:10:24.140Z",
-        "created_at": "2020-02-29T19:10:24.140Z"
+        "category_id": 1,
+        "academic_level": "high_lvl",
+        "sessions": "5",
+        "duration": 1,
+        "student_id": "3",
+        "courseID": "T0"
       }
-    ],
-    "updated_at": "2020-02-29T19:10:24.140Z",
-    "created_at": "2020-02-29T19:10:24.140Z"
-  }
-]
+     ],
+    "disabled_discounts": [], //disabled discount id's
+    "price_adjustment": 0,
+    "parent": 2
+}
 ```
 ## Price Quote Description
-This is a helper endpoint for the frontend to quickly get calculated total of course tuitions with discounts and price adjustments. 
+This is a helper endpoint for the frontend to quickly get calculated total of course tuitions with discounts and price adjustments.
 
 NOTE: this is a POST request since the request body is complex. The response contains what needs to be displayed for a price quote.
 
 ### Example Request Body
+NOTE: the request bodies for /payment/payment is identical to /pricing/price-quote. Do NOT use what Swagger says for payment
 ```
 {
 	"payment_method": "cash",
