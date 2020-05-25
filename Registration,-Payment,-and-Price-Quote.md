@@ -62,21 +62,32 @@ This is a helper endpoint for the frontend to quickly get calculated total of co
 
 NOTE: this is a POST request since the request body is complex. The response contains what needs to be displayed for a price quote.
 
-### Example Request Body
+### Example GraphQL query
 NOTE: the request bodies for /payment/payment is identical to /pricing/price-quote. Do NOT use what Swagger says for payment
+
 ```
-{
-	"payment_method": "cash",
-	"classes": [
-		{"course_id": "10", "sessions": 3, "student_id": "3", "enrollment": 6},
-		{"course_id": "11", "sessions": 4, "student_id": "3" }
-	],
-	"tutoring": [],
-	"disabled_discounts": [],
-	"price_adjustment": 0,
-	"parent_id": 2,
+query {
+    pricequote: priceQuote(method: "cash",
+                            disabledDiscounts: [100],
+                            priceAdjustment: 10
+                            classes: ["{\"course_id\":6,\"sessions\":5,\"student_id\":2}"],
+                            tutoring: ["{\"category_id\":1,\"academic_level\":\"high_lvl\",\"duration\":1,\"sessions\":10}"]) {
+        subTotal
+        priceAdjustment
+        accountBalance
+        total
+        discounts {
+            id
+            name
+            description
+            amount
+            amountType
+            active
+        }
+    }
 }
 ```
+
 ### payment_method
 This can take 4 possible values: 
 1. cash
@@ -87,4 +98,6 @@ This can take 4 possible values:
 
 This MUST BE applied to receive a price quote. This is because there may be associated discounts with the selected payment_method. 
 ### classes
-This field takes an array of simplified course registration objects (i.e. includes number of sessions, course_id, and student_id). If the enrollment exists (i.e. the student's already enrolled in the course), then the payment will be added to the enrollment balance; this can be done by specifying the enrollment_id in the enrollment object. 
+This field takes an array of simplified course registration objects (i.e. includes number of sessions, course_id, and student_id). If the enrollment exists (i.e. the student's already enrolled in the course), then the payment will be added to the enrollment balance; this can be done by specifying the enrollment_id in the enrollment object.
+
+Classes and Tutoring are lists of json strings that contain the same key-value pairs as those from the REST implementation.
