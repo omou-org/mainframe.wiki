@@ -79,10 +79,7 @@ query {
         discounts {
             id
             name
-            description
             amount
-            amountType
-            active
         }
     }
 }
