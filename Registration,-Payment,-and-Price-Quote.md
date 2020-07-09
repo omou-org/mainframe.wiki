@@ -68,10 +68,23 @@ NOTE: the request bodies for /payment/payment is identical to /pricing/price-quo
 ```
 query {
     pricequote: priceQuote(method: "cash",
-                            disabledDiscounts: [100],
-                            priceAdjustment: 10
-                            classes: ["{\"course_id\":6,\"sessions\":5,\"student_id\":2}"],
-                            tutoring: ["{\"category_id\":1,\"academic_level\":\"high_lvl\",\"duration\":1,\"sessions\":10}"],
+                            disabledDiscounts: [1],
+                            priceAdjustment: 10,
+                            classes: [
+                                {
+                                    course: 2,
+                                    sessions: 5,
+                                    student: 2
+                                }
+                            ],
+                            tutoring: [
+                                {
+                                    category: 3,
+                                    academicLevel: HIGH_LVL,
+                                    duration: 1,
+                                    sessions: 10
+                                }
+                            ],
                             parent: 3) {
         subTotal
         priceAdjustment
