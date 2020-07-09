@@ -71,7 +71,8 @@ query {
                             disabledDiscounts: [100],
                             priceAdjustment: 10
                             classes: ["{\"course_id\":6,\"sessions\":5,\"student_id\":2}"],
-                            tutoring: ["{\"category_id\":1,\"academic_level\":\"high_lvl\",\"duration\":1,\"sessions\":10}"]) {
+                            tutoring: ["{\"category_id\":1,\"academic_level\":\"high_lvl\",\"duration\":1,\"sessions\":10}"],
+                            parent: 3) {
         subTotal
         priceAdjustment
         accountBalance
