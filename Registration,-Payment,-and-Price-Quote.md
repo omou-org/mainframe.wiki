@@ -34,27 +34,62 @@ This is the amount paid towards this registration.
 A payment is the total amount required to be paid by a parent given a registration cart. This is done by calculating the total tuition based on the selected courses, number of sessions to register for each course, and any discounts/price adjustments. 
 
 Example Request Body
-NOTE: the request bodies for /payment/payment is identical to /pricing/price-quote. Do NOT use what Swagger says for payment
+NOTE: the request bodies for /payment/payment is identical to /pricing/price-quote in addition to the Registration list. Do NOT use what Swagger says for payment
 ```
-{
-    "method": "cash",
-    "classes": [
-       {"course_id": "10", "sessions": 3, "student_id": "3", "enrollment": 6},
-       {"course_id": "11", "sessions": 4, "student_id": "3" }
-    ], 
-    "tutoring": [
-      {
-        "category_id": 1,
-        "academic_level": "high_lvl",
-        "sessions": "5",
-        "duration": 1,
-        "student_id": "3",
-        "courseID": "T0"
-      }
-     ],
-    "disabled_discounts": [], //disabled discount id's
-    "price_adjustment": 0,
-    "parent": 2
+mutation {
+    createPayment(method: "cash",
+                            disabledDiscounts: [1],
+                            priceAdjustment: 10,
+                            classes: [
+                                {
+                                    course: 2,
+                                    sessions: 5,
+                                    student: 6
+                                }
+                            ],
+                            tutoring: [
+                                {
+                                    category: 3,
+                                    academicLevel: HIGH_LVL,
+                                    duration: 1,
+                                    sessions: 10
+                                }
+                            ],
+                            parent: 3,
+                            registrations: [
+                                {
+                                    enrollment: 9,
+                                    numSessions: 5
+                                },
+                                {
+                                    enrollment: 11,
+                                    numSessions: 5
+                                }
+                            ]) {
+        payment {
+            parent {
+                user {
+                    firstName
+                }
+            }
+            subTotal
+            priceAdjustment
+            total
+            accountBalance
+            discountTotal
+            method
+            enrollments {
+                student {
+                    user {
+                        firstName
+                    }
+                }
+                course {
+                    title
+                }
+            }
+        }
+    }
 }
 ```
 ## Price Quote Description
