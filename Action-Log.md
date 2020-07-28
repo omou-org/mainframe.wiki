@@ -3,7 +3,8 @@ The Log Query is similar to the search queries. Several filters are available al
 Logs are created automatically for all modifying actions (create, edit, delete) performed by Admins.
 
 ### Field Types
-* date (date-time)
+* startDateTime (date-time)
+* endDateTime (date-time)
 * userId (id)
 * adminType (AdminEnum): OWNER, RECEPTIONIST, ASSISTANT
 * action (ActionEnum): ADDITION, CHANGE, DELETION
@@ -14,7 +15,8 @@ Logs are created automatically for all modifying actions (create, edit, delete) 
 ### Query
 ```
 query {
-    # date
+    # startDateTime
+    # endDateTime
     # userId
     # adminType
     # action
