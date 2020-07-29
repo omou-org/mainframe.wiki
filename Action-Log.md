@@ -8,7 +8,7 @@ Logs are created automatically for all modifying actions (create, edit, delete) 
 * userId (id)
 * adminType (AdminEnum): OWNER, RECEPTIONIST, ASSISTANT
 * action (ActionEnum): ADDITION, CHANGE, DELETION
-* objectType (ObjectEnum): PARENT, INSTRUCTOR, ADMIN, PAYMENT, COURSE, DISCOUNT, PRICERULE
+* objectType (ObjectEnum): PARENT, INSTRUCTOR, ADMIN, PAYMENT, COURSE, REGISTRATION, DISCOUNT, PRICERULE
 * page (int)
 * pageSize (int)
 
