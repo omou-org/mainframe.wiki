@@ -11,6 +11,7 @@ Logs are created automatically for all modifying actions (create, edit, delete) 
 * objectType (ObjectEnum): PARENT, INSTRUCTOR, ADMIN, PAYMENT, COURSE, REGISTRATION, DISCOUNT, PRICERULE
 * page (int)
 * pageSize (int)
+* sort (SortEnum): DATE_ASC, DATE_DESC, USER_ASC, USER_DESC, ADMIN_ASC, ADMIN_DESC, ACTION_ASC, ACTION_DESC, OBJECT_ASC, OBJECT_DESC
 
 ### Query
 ```
