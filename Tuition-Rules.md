@@ -35,10 +35,10 @@ mutation {
 }
 ```
 
-Mutation for editing Tuition Rules. Creates a new Tuition Price object (any changes to hourly-tuition and/or instructor list).
+Mutation for editing Tuition Rules. Creates a new Tuition Price object (any changes to hourly-tuition and/or instructor list). The following creates a new Tuition Price (hourlyTuition: 60, allInstructorsApply: true) linked to Tuition Rule (id=8, with instructors [6, 7]).
 ```
 mutation {
-    createTuitionRule(id: 8, hourlyTuition: 60, allInstructorsApply: true, instructors: [2, 5]) {
+    createTuitionRule(id: 8, hourlyTuition: 60, allInstructorsApply: true, instructors: [6, 7]) {
         tuitionRule {
             id
             name
